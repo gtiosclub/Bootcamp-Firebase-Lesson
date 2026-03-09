@@ -14,10 +14,12 @@ class UserViewModel {
     var ratings: [Rating] = []
     var watched: [Movie] = []
     var selectedTab: Int = 0
+    var service: FirebaseService = FirebaseService.shared
     
     func addMovie(name: String, duration: Int, year: Int) {
         let movie = Movie(name: name, duration: duration, year: year)
         watchList.append(movie)
+        service.addToWatchList(movie: movie)
     }
     
     func addRating(movie: Movie, stars: Int, comment: String) {
@@ -41,8 +43,21 @@ class UserViewModel {
         }
     }
     
-    func removeMovieFromList(movie: Movie) {
+    func removeMovieFromList(movie: Movie) async {
         watchList.removeAll { $0.id == movie.id }
+        await service.removeFromWatchList(movie: movie)
+    }
+    
+    func getMovies() async {
+        let movies = await service.getMovies()
+        
+        self.watchList = movies.filter {
+            $0.status == 0
+        }
+        
+        self.watched = movies.filter {
+            $0.status == 1
+        }
     }
 
 }

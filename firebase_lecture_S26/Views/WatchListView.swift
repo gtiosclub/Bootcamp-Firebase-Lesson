@@ -22,7 +22,10 @@ struct WatchListView: View {
                 ForEach(viewModel.watchList) { movie in
                     MovieCard(movie: movie, watched: false).transition(.scale).contextMenu {
                         Button(role: .destructive) {
-                            viewModel.removeMovieFromList(movie: movie)
+                            Task {
+                                await viewModel.removeMovieFromList(movie: movie)
+                                
+                            }
                         } label: {
                             Label("Delete", systemImage: "trash")
                         }

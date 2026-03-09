@@ -37,6 +37,11 @@ struct ContentView: View {
                 .tag(3)
         }
         .environment(vm)
+        .onAppear {
+            Task {
+                await vm.getMovies()
+            }
+        }
     }
 }
 
